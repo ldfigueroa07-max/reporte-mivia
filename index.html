@@ -1809,6 +1809,28 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </section>
 
+    <!-- ── VENDEDORES QUE RECARGARON — AÑO A AÑO ── -->
+    <div class="card" style="margin-top:20px" id="card-vend-yoy">
+      <div class="card-header">
+        <span class="card-title">Vendedores que recargaron por mes</span>
+        <span class="card-badge">2024 · 2025 · 2026</span>
+      </div>
+      <div class="rv-legend-row" style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;">
+        <span style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)"><span style="display:inline-block;width:24px;height:3px;border-radius:2px;background:#2a78d6"></span>2026 — vendedores</span>
+        <span style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)"><span style="display:inline-block;width:24px;height:3px;border-radius:2px;background:#2a78d6;opacity:.45"></span>2025 — vendedores</span>
+        <span style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)"><span style="display:inline-block;width:24px;height:3px;border-radius:2px;background:#888780"></span>2024 — vendedores</span>
+        <span style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)"><span style="display:inline-block;width:24px;height:3px;border-radius:2px;background:#eb6834;opacity:.7"></span>2026 — recargas</span>
+      </div>
+      <div style="position:relative;width:100%;height:320px;">
+        <canvas id="vendYoyChart" role="img" aria-label="Vendedores que recargaron por mes 2024 vs 2025 vs 2026 con montos 2026"></canvas>
+      </div>
+      <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:14px;">
+        <p style="font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:500;text-transform:uppercase;letter-spacing:.04em">Detalle mensual 2026</p>
+        <div id="vendYoyCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══ SECCIÓN: ENVÍOS ═══ -->
   <section class="section" id="sec-envios">
     <div class="section-title">Envíos & Logística</div>
@@ -5332,6 +5354,60 @@ if (_aiTa) _aiTa.addEventListener('keydown', function(e) {
   if (ki) ki.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); aiSaveKeyFn(); } });
 })();
 
+</script>
+
+<script>
+(function(){
+  var labels=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'];
+  var d26v=[213,216,233,228,240,246,258,264,263,268,255];
+  var d25v=[42,52,75,88,104,115,134,150,175,197,221];
+  var d24v=[null,null,2,6,10,20,32,30,32,31,39];
+  var d26m=[407.6,361.6,426.3,409.2,531.2,531.0,630.1,578.1,675.6,591.2,737.6];
+  var canvas=document.getElementById('vendYoyChart');
+  if(!canvas||typeof Chart==='undefined') return;
+  new Chart(canvas,{
+    data:{
+      labels:labels,
+      datasets:[
+        {type:'line',label:'2026 vendedores',data:d26v,borderColor:'#2a78d6',backgroundColor:'#2a78d6',borderWidth:2.5,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:'#2a78d6',yAxisID:'y',tension:0.3,order:1},
+        {type:'line',label:'2025 vendedores',data:d25v,borderColor:'rgba(42,120,214,0.5)',backgroundColor:'rgba(42,120,214,0.5)',borderWidth:1.5,borderDash:[4,3],pointRadius:4,pointHoverRadius:6,pointBackgroundColor:'rgba(42,120,214,0.5)',yAxisID:'y',tension:0.3,order:2},
+        {type:'line',label:'2024 vendedores',data:d24v,borderColor:'#888780',backgroundColor:'#888780',borderWidth:1.5,borderDash:[2,3],pointRadius:3,pointHoverRadius:5,pointBackgroundColor:'#888780',spanGaps:false,yAxisID:'y',tension:0.3,order:3},
+        {type:'line',label:'2026 recargas ($M)',data:d26m,borderColor:'#eb6834',backgroundColor:'rgba(235,104,52,0.07)',borderWidth:1.5,borderDash:[5,3],pointRadius:3,pointHoverRadius:5,pointBackgroundColor:'#eb6834',yAxisID:'y2',tension:0.3,fill:false,order:4}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:function(ctx){
+          if(ctx.datasetIndex===3)return ' 
+/+ctx.parsed.y.toFixed(1)+'M recargas (2026)';
+          var yr=['2026','2025','2024'][ctx.datasetIndex];
+          return ctx.parsed.y!=null?' '+ctx.parsed.y+' vendedores ('+yr+')':' sin datos ('+yr+')';
+        }}}
+      },
+      scales:{
+        x:{ticks:{color:'#9EB09F',font:{size:12},autoSkip:false},grid:{color:'rgba(0,0,0,0.06)'}},
+        y:{title:{display:true,text:'Vendedores',color:'#9EB09F',font:{size:11}},ticks:{color:'#9EB09F',font:{size:11}},grid:{color:'rgba(0,0,0,0.06)'},min:0},
+        y2:{position:'right',title:{display:true,text:'Recargas 2026 ($M)',color:'#9EB09F',font:{size:11}},ticks:{color:'#9EB09F',font:{size:11},callback:function(v){return '
+/+v+'M';}},grid:{drawOnChartArea:false},min:0}
+      }
+    }
+  });
+  var cards=document.getElementById('vendYoyCards');
+  if(cards){
+    labels.forEach(function(m,i){
+      var c=document.createElement('div');
+      c.style.cssText='background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;';
+      c.innerHTML='<div style="font-size:11px;color:var(--muted);margin-bottom:3px">'+m+' 2026</div>'
+        +'<div style="font-size:14px;font-weight:600;color:var(--g1)">
+/+d26m[i].toFixed(1)+'M</div>'
+        +'<div style="font-size:12px;color:var(--gray);margin-top:2px">'+d26v[i]+' vendedores</div>';
+      cards.appendChild(c);
+    });
+  }
+})();
 </script>
 
 </body>
