@@ -1807,7 +1807,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="rvChartOut"><div class="rv-empty">Buscá un vendedor para ver su evolución mensual</div></div>
       </div>
     </div>
-  </section>
 
     <!-- ── VENDEDORES QUE RECARGARON — AÑO A AÑO ── -->
     <div class="card" style="margin-top:20px" id="card-vend-yoy">
@@ -5363,52 +5362,57 @@ if (_aiTa) _aiTa.addEventListener('keydown', function(e) {
   var d25v=[42,52,75,88,104,115,134,150,175,197,221];
   var d24v=[null,null,2,6,10,20,32,30,32,31,39];
   var d26m=[407.6,361.6,426.3,409.2,531.2,531.0,630.1,578.1,675.6,591.2,737.6];
-  var canvas=document.getElementById('vendYoyChart');
-  if(!canvas||typeof Chart==='undefined') return;
-  new Chart(canvas,{
-    data:{
-      labels:labels,
-      datasets:[
+  var chartInited=false;
+  function initVendYoyChart(){
+    if(chartInited)return;
+    var canvas=document.getElementById('vendYoyChart');
+    if(!canvas)return;
+    var C=window.Chart;
+    if(!C)return;
+    chartInited=true;
+    new C(canvas,{
+      data:{labels:labels,datasets:[
         {type:'line',label:'2026 vendedores',data:d26v,borderColor:'#2a78d6',backgroundColor:'#2a78d6',borderWidth:2.5,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:'#2a78d6',yAxisID:'y',tension:0.3,order:1},
         {type:'line',label:'2025 vendedores',data:d25v,borderColor:'rgba(42,120,214,0.5)',backgroundColor:'rgba(42,120,214,0.5)',borderWidth:1.5,borderDash:[4,3],pointRadius:4,pointHoverRadius:6,pointBackgroundColor:'rgba(42,120,214,0.5)',yAxisID:'y',tension:0.3,order:2},
         {type:'line',label:'2024 vendedores',data:d24v,borderColor:'#888780',backgroundColor:'#888780',borderWidth:1.5,borderDash:[2,3],pointRadius:3,pointHoverRadius:5,pointBackgroundColor:'#888780',spanGaps:false,yAxisID:'y',tension:0.3,order:3},
         {type:'line',label:'2026 recargas ($M)',data:d26m,borderColor:'#eb6834',backgroundColor:'rgba(235,104,52,0.07)',borderWidth:1.5,borderDash:[5,3],pointRadius:3,pointHoverRadius:5,pointBackgroundColor:'#eb6834',yAxisID:'y2',tension:0.3,fill:false,order:4}
-      ]
-    },
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      interaction:{mode:'index',intersect:false},
-      plugins:{
-        legend:{display:false},
-        tooltip:{callbacks:{label:function(ctx){
-          if(ctx.datasetIndex===3)return ' 
-/+ctx.parsed.y.toFixed(1)+'M recargas (2026)';
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){
+          if(ctx.datasetIndex===3)return ' $'+ctx.parsed.y.toFixed(1)+'M recargas (2026)';
           var yr=['2026','2025','2024'][ctx.datasetIndex];
           return ctx.parsed.y!=null?' '+ctx.parsed.y+' vendedores ('+yr+')':' sin datos ('+yr+')';
-        }}}
-      },
-      scales:{
-        x:{ticks:{color:'#9EB09F',font:{size:12},autoSkip:false},grid:{color:'rgba(0,0,0,0.06)'}},
-        y:{title:{display:true,text:'Vendedores',color:'#9EB09F',font:{size:11}},ticks:{color:'#9EB09F',font:{size:11}},grid:{color:'rgba(0,0,0,0.06)'},min:0},
-        y2:{position:'right',title:{display:true,text:'Recargas 2026 ($M)',color:'#9EB09F',font:{size:11}},ticks:{color:'#9EB09F',font:{size:11},callback:function(v){return '
-/+v+'M';}},grid:{drawOnChartArea:false},min:0}
+        }}}},
+        scales:{
+          x:{ticks:{color:'#9EB09F',font:{size:12},autoSkip:false},grid:{color:'rgba(0,0,0,0.06)'}},
+          y:{title:{display:true,text:'Vendedores',color:'#9EB09F',font:{size:11}},ticks:{color:'#9EB09F',font:{size:11}},grid:{color:'rgba(0,0,0,0.06)'},min:0},
+          y2:{position:'right',title:{display:true,text:'Recargas 2026 ($M)',color:'#9EB09F',font:{size:11}},ticks:{color:'#9EB09F',font:{size:11},callback:function(v){return '$'+v+'M';}},grid:{drawOnChartArea:false},min:0}
+        }
       }
-    }
-  });
-  var cards=document.getElementById('vendYoyCards');
-  if(cards){
-    labels.forEach(function(m,i){
-      var c=document.createElement('div');
-      c.style.cssText='background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;';
-      c.innerHTML='<div style="font-size:11px;color:var(--muted);margin-bottom:3px">'+m+' 2026</div>'
-        +'<div style="font-size:14px;font-weight:600;color:var(--g1)">
-/+d26m[i].toFixed(1)+'M</div>'
-        +'<div style="font-size:12px;color:var(--gray);margin-top:2px">'+d26v[i]+' vendedores</div>';
-      cards.appendChild(c);
     });
+    var cards=document.getElementById('vendYoyCards');
+    if(cards&&!cards.children.length){
+      labels.forEach(function(m,i){
+        var c=document.createElement('div');
+        c.style.cssText='background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;';
+        c.innerHTML='<div style="font-size:11px;color:var(--muted);margin-bottom:3px">'+m+' 2026</div>'
+          +'<div style="font-size:14px;font-weight:600;color:var(--g1)">$'+d26m[i].toFixed(1)+'M</div>'
+          +'<div style="font-size:12px;color:var(--gray);margin-top:2px">'+d26v[i]+' vendedores</div>';
+        cards.appendChild(c);
+      });
+    }
   }
-})();
-</script>
+  document.addEventListener('DOMContentLoaded',function(){
+    var sec=document.getElementById('sec-recargas');
+    if(sec&&sec.classList.contains('active')){initVendYoyChart();return;}
+    var obs=new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        if(m.target===sec&&m.target.classList.contains('active')){initVendYoyChart();}
+      });
+    });
+    if(sec)obs.observe(sec,{attributes:true,attributeFilter:['class']});
+  });
+})()</script>
 
 </body>
 /
