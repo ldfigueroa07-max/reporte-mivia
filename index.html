@@ -2057,8 +2057,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
         <div style="flex:1;min-width:140px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px">
           <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Total identificado</div>
-          <div style="font-size:22px;font-weight:700;color:var(--g1)">$460.547.726</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:2px">206 transacciones</div>
+          <div style="font-size:22px;font-weight:700;color:var(--g1)">$14.983.692</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">225 transacciones</div>
         </div>
         <div style="flex:1;min-width:140px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px">
           <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Orígenes</div>
@@ -2067,8 +2067,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div style="flex:1;min-width:140px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px">
           <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Ruta mayor</div>
-          <div style="font-size:22px;font-weight:700;color:var(--navy)">$43.760.000</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:2px">Profega → Isidro Casanova</div>
+          <div style="font-size:22px;font-weight:700;color:var(--navy)">$1.088.666</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Profega → San Miguel de Tucumán</div>
         </div>
       </div>
       <div class="rutas-grid" id="rutas-grid">
@@ -4385,18 +4385,18 @@ const sprintIssues = [
 
 // ── RUTAS DE ENVÍOS — VENTAS MARKETPLACE (cruce VTEX trackings × canales) ────
 const mpRutasData = [
-  {orig:"Profega",cp_o:"3000",seller:"COOPERATIVA DE TRABAJO PROFEGA LIMITADA",total:223300000,tx:63,color:"#378ADD",routes:[{d:"Isidro Casanova",cp:"1765",m:43760000,t:6},{d:"San Miguel de Tucumán",cp:"4000",m:17920000,t:9},{d:"8351",cp:"8351",m:17310000,t:3},{d:"Neuquén",cp:"8300",m:14800000,t:1},{d:"Almafuerte",cp:"5854",m:13140000,t:6},{d:"Macachin",cp:"6307",m:10740000,t:3},{d:"5521",cp:"5521",m:7960000,t:1},{d:"San Nicolas de los Arroyos",cp:"2900",m:7400000,t:2},{d:"Cipolletti",cp:"8324",m:7400000,t:1},{d:"Lobos",cp:"7240",m:7160000,t:1}]},
-  {orig:"Mundo Obra",cp_o:"1824",seller:"MUNDO OBRA",total:174460591,tx:92,color:"#1D9E75",routes:[{d:"Funes",cp:"2132",m:12953520,t:1},{d:"Puerto Madryn",cp:"9120",m:10879120,t:2},{d:"2436",cp:"2436",m:6999950,t:1},{d:"Paraná",cp:"3100",m:6999900,t:1},{d:"8305",cp:"8305",m:6791950,t:2},{d:"Concordia",cp:"3200",m:6297000,t:1},{d:"Pinamar",cp:"7167",m:5712435,t:2},{d:"San Martin de los Andes",cp:"8370",m:5191560,t:2},{d:"Empedrado",cp:"3418",m:4799660,t:2},{d:"Santa Fe",cp:"3000",m:4562270,t:4}]},
-  {orig:"Ciriato",cp_o:"5000",seller:"CIRIATO",total:33290222,tx:20,color:"#D85A30",routes:[{d:"Bariloche",cp:"8400",m:5384000,t:3},{d:"Del Viso",cp:"1669",m:5280000,t:1},{d:"5300",cp:"5300",m:4735000,t:1},{d:"Mar del Plata",cp:"7600",m:3012000,t:2},{d:"Pinamar",cp:"7167",m:2700000,t:1},{d:"2126",cp:"2126",m:2574000,t:1},{d:"El Calafate",cp:"9405",m:2080000,t:1},{d:"Cipolletti",cp:"8324",m:1380000,t:1},{d:"7130",cp:"7130",m:1307100,t:1},{d:"San Martin de los Andes",cp:"8370",m:1136000,t:1}]},
-  {orig:"Petenatti Hogar",cp_o:"3000",seller:"PETENATTI HOGAR VC",total:8509522,tx:7,color:"#7F77DD",routes:[{d:"1602",cp:"1602",m:2049603,t:1},{d:"7165",cp:"7165",m:1866268,t:1},{d:"1878",cp:"1878",m:1638670,t:1},{d:"Rosario",cp:"2000",m:1573058,t:2},{d:"3004",cp:"3004",m:1164999,t:1},{d:"4530",cp:"4530",m:216924,t:1}]},
-  {orig:"Ferretería Los Fresnos",cp_o:"5000",seller:"FERRETERIA LOS FRESNOS",total:7616000,tx:7,color:"#0F6E56",routes:[{d:"Santiago del Estero",cp:"4200",m:3488000,t:1},{d:"Salta",cp:"4400",m:1482000,t:1},{d:"Junin",cp:"6000",m:1155000,t:1},{d:"1640",cp:"1640",m:675000,t:1},{d:"Funes",cp:"2132",m:364000,t:1},{d:"5881",cp:"5881",m:362000,t:1},{d:"Posadas",cp:"3304",m:90000,t:1}]},
-  {orig:"El Rincón de Hilacha",cp_o:"1657",seller:"EL RINCÓN DE HILACHA",total:2930000,tx:3,color:"#BA7517",routes:[{d:"1651",cp:"1651",m:1250000,t:1},{d:"1718",cp:"1718",m:1120000,t:1},{d:"1774",cp:"1774",m:560000,t:1}]},
-  {orig:"Factumplastzn",cp_o:"1663",seller:"FACTUMPLASTZN",total:2383800,tx:3,color:"#888780",routes:[{d:"Salta",cp:"4400",m:1172000,t:1},{d:"Córdoba",cp:"5000",m:793800,t:1},{d:"Mercedes",cp:"6600",m:418000,t:1}]},
-  {orig:"Fassi Facundo y Otros",cp_o:"2607",seller:"FASSI FACUNDO Y OTROS",total:1884700,tx:3,color:"#639922",routes:[{d:"1838",cp:"1838",m:960000,t:1},{d:"1738",cp:"1738",m:640000,t:1},{d:"1723",cp:"1723",m:284700,t:1}]},
-  {orig:"Brogas S.A.",cp_o:"1416",seller:"BROGAS S.A",total:1790198,tx:1,color:"#D4537E",routes:[{d:"Luján",cp:"1744",m:1790198,t:1}]},
-  {orig:"Noak",cp_o:"1001",seller:"NOAK",total:1664993,tx:2,color:"#E24B4A",routes:[{d:"1406",cp:"1406",m:959996,t:1},{d:"Plottier",cp:"8309",m:704997,t:1}]},
-  {orig:"Zono SRL",cp_o:"1744",seller:"ZONO SRL",total:1389200,tx:1,color:"#185FA5",routes:[{d:"Esquel",cp:"9200",m:1389200,t:1}]},
-  {orig:"Jacque Mate",cp_o:"3332",seller:"JACQUE MATE",total:1328500,tx:4,color:"#378ADD",routes:[{d:"Salta",cp:"4400",m:971000,t:3},{d:"Catamarca",cp:"4700",m:357500,t:1}]},
+  {orig:"Profega",cp_o:"3000",seller:"COOPERATIVA DE TRABAJO PROFEGA LIMITADA",total:8547430,tx:70,color:"#378ADD",routes:[{d:"San Miguel De Tucumán",cp:"4000",m:1088666,t:9},{d:"ISIDRO CASANOVA",cp:"1765",m:850873,t:7},{d:"Almafuerte",cp:"5854",m:750572,t:6},{d:"Las Heras",cp:"9017",m:500382,t:4},{d:"San Fernando",cp:"1646",m:483852,t:4},{d:"Rio Cuarto",cp:"5800",m:483852,t:4},{d:"Doblas",cp:"6305",m:375286,t:3},{d:"Alejandro Roca",cp:"2686",m:362889,t:3},{d:"8351 - COVUNCO CENTRO",cp:"8351",m:362889,t:3},{d:"Candelaria",cp:"3308",m:250191,t:2}]},
+  {orig:"Mundo Obra",cp_o:"1824",seller:"MUNDO OBRA",total:4077861,tx:99,color:"#1D9E75",routes:[{d:"NEUQUEN",cp:"8300",m:171518,t:3},{d:"Rosário",cp:"2000",m:139147,t:2},{d:"Pinamar",cp:"7167",m:129795,t:2},{d:"PARANA",cp:"3100",m:108169,t:2},{d:"Salta",cp:"4400",m:103645,t:2},{d:"PUERTO MADRYN",cp:"9120",m:100000,t:2},{d:"San martin de los andes",cp:"8370",m:98989,t:2},{d:"Centenario",cp:"8309",m:96767,t:2},{d:"FUNES",cp:"2132",m:95000,t:1},{d:"Santa Fe de la Vera Cruz",cp:"3000",m:92804,t:4}]},
+  {orig:"Ciriato",cp_o:"5000",seller:"CIRIATO",total:1234021,tx:22,color:"#D85A30",routes:[{d:"Bariloche",cp:"8400",m:171197,t:4},{d:"Del viso",cp:"1669",m:170120,t:1},{d:"Mar del Plata",cp:"7600",m:141291,t:2},{d:"Rosario de la Frontera",cp:"4190",m:76326,t:1},{d:"General Lagos",cp:"2126",m:70645,t:1},{d:"La Rioja (C.P. 5300)",cp:"5300",m:70645,t:1},{d:"Chascomus",cp:"7130",m:70645,t:1},{d:"Pinamar",cp:"7167",m:70645,t:1},{d:"Cipolleti",cp:"8324",m:70645,t:1},{d:"San martin de los andes",cp:"8370",m:70645,t:1}]},
+  {orig:"Ferretería Los Fresnos",cp_o:"5000",seller:"FERRETERIA LOS FRESNOS",total:382327,tx:8,color:"#0F6E56",routes:[{d:"Junin",cp:"6000",m:76876,t:1},{d:"FUNES",cp:"2132",m:68225,t:1},{d:"Salta",cp:"4400",m:59150,t:1},{d:"Capital",cp:"4200",m:51892,t:1},{d:"Merlo",cp:"5881",m:42454,t:1},{d:"Cipolletti",cp:"R8324",m:34018,t:1},{d:"Martínez, San Isidro",cp:"1640",m:25310,t:1},{d:"garupa",cp:"3304",m:24402,t:1}]},
+  {orig:"Petenatti Hogar",cp_o:"3000",seller:"PETENATTI HOGAR VC",total:167539,tx:9,color:"#7F77DD",routes:[{d:"Santa Fe",cp:"3004",m:47988,t:2},{d:"Rosário",cp:"2000",m:36521,t:2},{d:"Oran",cp:"4530",m:18261,t:1},{d:"Villa Gesell",cp:"7165",m:16748,t:1},{d:"Florida Oeste",cp:"1602",m:16748,t:1},{d:"Quilmes",cp:"1878",m:15636,t:1},{d:"Bariloche",cp:"8400",m:15636,t:1}]},
+  {orig:"Jacque Mate",cp_o:"3332",seller:"JACQUE MATE",total:151081,tx:4,color:"#378ADD",routes:[{d:"Salta",cp:"4400",m:126679,t:3},{d:"Capital",cp:"4700",m:24402,t:1}]},
+  {orig:"Factumplastzn",cp_o:"1663",seller:"FACTUMPLASTZN",total:121413,tx:3,color:"#888780",routes:[{d:"Salta",cp:"4400",m:66513,t:1},{d:"Mercedes",cp:"6600",m:30702,t:1},{d:"Cordoba",cp:"5014",m:24198,t:1}]},
+  {orig:"Fassi Facundo y Otros",cp_o:"2607",seller:"FASSI FACUNDO Y OTROS",total:100611,tx:3,color:"#639922",routes:[{d:"moreno",cp:"1738",m:42467,t:1},{d:"Luis Guillon",cp:"1838",m:35255,t:1},{d:"Merlo, Mariano Acosta",cp:"1723",m:22890,t:1}]},
+  {orig:"El Rincón de Hilacha",cp_o:"1657",seller:"EL RINCÓN DE HILACHA",total:58920,tx:3,color:"#BA7517",routes:[{d:"Merlo",cp:"1718",m:20329,t:1},{d:"La salada",cp:"1774",m:20329,t:1},{d:"San Andres",cp:"1651",m:18261,t:1}]},
+  {orig:"Brogas S.A.",cp_o:"1416",seller:"BROGAS S.A",total:55801,tx:1,color:"#D4537E",routes:[{d:"Reja grande",cp:"1744",m:55801,t:1}]},
+  {orig:"Zono SRL",cp_o:"1744",seller:"ZONO SRL",total:46915,tx:1,color:"#185FA5",routes:[{d:"Esquel",cp:"9200",m:46915,t:1}]},
+  {orig:"Noak",cp_o:"1001",seller:"NOAK",total:39773,tx:2,color:"#E24B4A",routes:[{d:"Centenario",cp:"8309",m:24198,t:1},{d:"CABA",cp:"1406",m:15575,t:1}]},
 ];
 
 
