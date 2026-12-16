@@ -6,31 +6,34 @@
 <title>MiVia & Via Compras — Dashboard</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>if(window.Chart){Chart.defaults.font.family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif";Chart.defaults.font.size=12;Chart.defaults.color='#4B5563';Chart.defaults.borderColor='#ECECF0';}</script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root {
-  --g1: #077C14;
-  --g2: #05A318;
-  --g3: #004D0A;
-  --g4: #0A5E1A;
-  --g5: #E8F5E9;
-  --g6: #C8E6C9;
-  --accent: #00E676;
+  --g1: #15803D;
+  --g2: #16A34A;
+  --g3: #14532D;
+  --g4: #166534;
+  --g5: #DCFCE7;
+  --g6: #BBF7D0;
+  --accent: #16A34A;
   --white: #FFFFFF;
-  --bg: #F4F7F5;
+  --bg: #F5F5F7;
   --surface: #FFFFFF;
-  --surface2: #F0F7F1;
-  --navy: #0F1F12;
-  --gray: #5A6B5C;
-  --muted: #9EB09F;
-  --border: #DFF0DF;
-  --red: #D32F2F;
+  --surface2: #F8FAF9;
+  --navy: #0F172A;
+  --gray: #4B5563;
+  --muted: #9CA3AF;
+  --border: #E5E7EB;
+  --red: #DC2626;
   --amber: #F57F17;
-  --blue: #1565C0;
-  --shadow-sm: 0 1px 4px rgba(7,124,20,.07);
-  --shadow: 0 4px 24px rgba(7,124,20,.10);
-  --shadow-lg: 0 12px 48px rgba(7,124,20,.14);
+  --blue: #2563EB;
+  --side: #11181C;
+  --shadow-sm: 0 1px 3px rgba(17,24,28,.06);
+  --shadow: 0 6px 20px rgba(17,24,28,.08);
+  --shadow-lg: 0 12px 40px rgba(17,24,28,.14);
   --radius: 16px;
   --radius-sm: 10px;
 }
@@ -38,7 +41,7 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--navy);
   min-height: 100vh;
@@ -56,7 +59,7 @@ body {
   flex-direction: column;
   z-index: 100;
   padding: 28px 0 24px;
-  box-shadow: 2px 0 12px rgba(7,124,20,.06);
+  box-shadow: 2px 0 12px rgba(21,128,61,.06);
 }
 
 .sidebar-logo {
@@ -64,7 +67,7 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .logo-badge {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: var(--g1);
@@ -159,7 +162,7 @@ body {
   z-index: 50;
 }
 .topbar-title {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: var(--navy);
@@ -207,7 +210,7 @@ body {
 @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 
 .section-title {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 26px;
   font-weight: 700;
   color: var(--navy);
@@ -264,7 +267,7 @@ body {
   margin-bottom: 6px;
 }
 .kpi-value {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 36px;
   font-weight: 700;
   color: var(--navy);
@@ -344,7 +347,7 @@ body {
 }
 .rank-row:last-child { border-bottom: none; }
 .rank-num {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 18px;
   font-weight: 600;
   color: var(--muted);
@@ -400,7 +403,7 @@ body {
 .caida-item:hover { transform: translateX(4px); }
 .caida-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
 .caida-name { font-size: 14px; font-weight: 700; color: var(--navy); }
-.caida-diff { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif; font-size: 20px; font-weight: 700; color: var(--red); white-space: nowrap; }
+.caida-diff { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; color: var(--red); white-space: nowrap; }
 .caida-flow { font-size: 12px; color: var(--gray); margin-bottom: 3px; }
 .caida-causa { font-size: 11.5px; color: var(--muted); font-style: italic; }
 
@@ -877,7 +880,7 @@ body {
 }
 .canal-pill:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .canal-pct {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 42px;
   font-weight: 700;
   line-height: 1;
@@ -899,11 +902,11 @@ body {
   padding: 24px 26px;
 }
 .ipc-card.amber { background: #FFFDE7; border: 1px solid #FFE082; }
-.ipc-card.green { background: #E8F5E9; border: 1px solid #A5D6A7; }
+.ipc-card.green { background: #DCFCE7; border: 1px solid #A5D6A7; }
 .ipc-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
 .ipc-card.amber .ipc-label { color: #E65100; }
 .ipc-card.green .ipc-label { color: var(--g3); }
-.ipc-val { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif; font-size: 52px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+.ipc-val { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
 .ipc-card.amber .ipc-val { color: #F57F17; }
 .ipc-card.green .ipc-val { color: var(--g1); }
 .ipc-sub { font-size: 13px; line-height: 1.5; }
@@ -1103,7 +1106,7 @@ td.dim { color: var(--muted); }
   font-size: 12px;
   font-weight: 600;
 }
-.vel-fast { background: #E8F5E9; color: #1B5E20; }
+.vel-fast { background: #DCFCE7; color: #1B5E20; }
 .vel-mid  { background: #FFF8E1; color: #E65100; }
 .vel-slow { background: #FBE9E7; color: #B71C1C; }
 
@@ -1346,7 +1349,7 @@ td.dim { color: var(--muted); }
 .login-screen {
   position: fixed;
   inset: 0;
-  background: linear-gradient(135deg, #0A5E1A 0%, #077C14 60%, #00C853 100%);
+  background: linear-gradient(135deg, #166534 0%, #15803D 60%, #00C853 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1435,14 +1438,62 @@ td.dim { color: var(--muted); }
 .part-pill-name{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px}
 .part-pill-pct{font-size:26px;font-weight:700;line-height:1;margin-bottom:4px}
 .part-pill-n{font-size:11px;color:var(--muted)}
-.part-pill-sc .part-pill-pct{color:#077C14}
+.part-pill-sc .part-pill-pct{color:#15803D}
 .part-pill-tn .part-pill-pct{color:#22C55E}
 .part-pill-ur .part-pill-pct{color:#F57F17}
 .part-bar-wrap{margin-top:12px;height:8px;border-radius:4px;overflow:hidden;display:flex;gap:2px}
-.part-bar-sc{height:100%;background:#077C14;border-radius:4px;transition:width .4s}
+.part-bar-sc{height:100%;background:#15803D;border-radius:4px;transition:width .4s}
 .part-bar-tn{height:100%;background:#22C55E;border-radius:4px;transition:width .4s}
 .part-bar-ur{height:100%;background:#F57F17;border-radius:4px;transition:width .4s}
 .part-year-note{font-size:10px;color:var(--muted);margin-top:8px;text-align:right}
+</style>
+
+<style id="look-ejecutivo">
+/* Look & feel: Sidebar oscuro (estilo ejecutivo / pro). Fuente única Apple */
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body, button, input, select, textarea { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+body { font-size: 15px; line-height: 1.5; background:#F5F5F7; color:#0F172A; }
+.sidebar { background: var(--side); border-right:none; box-shadow:none; }
+.sidebar-logo { border-bottom:1px solid #243038; }
+.logo-badge { color:#FFFFFF; }
+.logo-sub { color:#9CA3AF; }
+.nav-section { color:#6B7280; }
+.nav-item { color:#9CA3AF; font-weight:500; }
+.nav-item:hover { background: rgba(255,255,255,.06); color:#FFFFFF; }
+.nav-item.active { background:#16A34A; color:#FFFFFF; font-weight:600; }
+.sidebar-footer { border-top:1px solid #243038; }
+.update-badge { background:#1A2328; border:1px solid #2A343A; }
+.update-label { color:#9CA3AF; }
+.update-date { color:#FFFFFF; }
+.update-dot { background:#16A34A; }
+.card, .kpi, .kpi-result { background:#FFFFFF; border:1px solid #ECECF0 !important; border-radius:16px; box-shadow: var(--shadow-sm) !important; }
+.kpi::after { display:none; }
+.kpi:hover { transform:none; box-shadow: var(--shadow) !important; }
+.kpi-icon { background:#F1F5F3; }
+.kpi-label { color:#6B7280; letter-spacing:1.2px; font-size:11px; }
+.kpi-value { font-size:30px; color:#0F172A; }
+.card-title { letter-spacing:1px; }
+.card-badge { background:#F3F4F6; color:#4B5563; border:1px solid #E5E7EB; font-weight:600; }
+.section-title { font-size:26px; letter-spacing:-0.4px; color:#0F172A; }
+.section-sub { color:#6B7280; }
+.period-btn { background:#FFFFFF; border:1px solid #E5E7EB; color:#4B5563; font-weight:600; border-radius:10px; }
+.period-btn:hover { background:#F1F5F3; color:#15803D; border-color:#BBF7D0; }
+.period-btn.active { background:#16A34A !important; border-color:#16A34A !important; color:#fff !important; }
+.canal-pill { background:#F8FAFC; border:1px solid #ECECF0; }
+.kpi-tag.up { color:#15803D; }
+.hero-grid { display:grid; grid-template-columns:minmax(280px,1fr) minmax(0,1.7fr); gap:16px; margin-bottom:24px; align-items:stretch; }
+.hero-grid .kpi-grid { grid-template-columns:repeat(3,1fr); margin-bottom:0; }
+.hero-grid .kpi-grid .kpi:first-child { grid-row: span 2; }
+.acum-hero { background:linear-gradient(180deg,#ECFDF3 0%,#FFFFFF 70%); border:1px solid #ECECF0; border-top:3px solid #16A34A; border-radius:16px; box-shadow: var(--shadow-sm); padding:28px 28px; display:flex; flex-direction:column; justify-content:center; }
+.ah-label { font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#15803D; margin-bottom:8px; }
+.ah-val { font-size:54px; font-weight:700; letter-spacing:-2px; line-height:1; color:#0F172A; }
+.ah-sub { font-size:14px; color:#6B7280; margin-top:8px; }
+.ah-sep { height:1px; background:#E5E7EB; margin:18px 0 14px; }
+.ah-months { font-size:15px; font-weight:600; color:#0F172A; }
+.ah-months span { font-size:26px; font-weight:700; color:#15803D; margin-right:4px; }
+@media (max-width:1100px){ .hero-grid{grid-template-columns:1fr;} .hero-grid .kpi-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:1100px){ .hero-grid .kpi-grid .kpi:first-child{grid-row:auto;} }
+@media (max-width:600px){ .hero-grid .kpi-grid{grid-template-columns:1fr;} .ah-val{font-size:42px;} }
 </style>
 </head>
 <body>
@@ -1633,6 +1684,14 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     </div>
 
+    <div class="hero-grid">
+    <div class="acum-hero">
+      <div class="ah-label">Total acumulado</div>
+      <div id="acumVal" class="ah-val">$4.851,0M</div>
+      <div id="acumLabel" class="ah-sub">Acumulado desde lanzamiento</div>
+      <div class="ah-sep"></div>
+      <div class="ah-months"><span id="mesesConsec">34</span> Meses consecutivos</div>
+    </div>
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-icon">💳</div>
@@ -1680,20 +1739,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     </div>
-
-    <!-- Banner acumulado -->
-    <div class="acum-banner" style="background:linear-gradient(135deg,var(--g3) 0%,var(--g4) 100%);border-radius:var(--radius);padding:20px 32px;margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:32px;box-shadow:var(--shadow)">
-      <div style="text-align:center;min-width:0">
-        <div style="font-size:11px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:4px">TOTAL ACUMULADO</div>
-        <div id="acumLabel" style="font-size:13px;color:rgba(255,255,255,.45)">Acumulado Abril 2026</div>
-      </div>
-      <div class="acum-sep" style="width:1px;height:40px;background:rgba(255,255,255,.15);flex-shrink:0"></div>
-      <div id="acumVal" style="font-size:48px;font-weight:700;color:#fff;letter-spacing:-2px;line-height:1;flex-shrink:0">$4.851,0M</div>
-      <div class="acum-sep" style="width:1px;height:40px;background:rgba(255,255,255,.15);flex-shrink:0"></div>
-      <div style="text-align:center;min-width:0">
-        <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:4px">MESES CONSECUTIVOS</div>
-        <div id="mesesConsec" style="font-size:32px;font-weight:700;color:#fff">34</div>
-      </div>
     </div>
 
     <div class="chart-grid">
@@ -1714,7 +1759,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="canal-name">Seller Center</div>
             <div class="canal-num" id="scVal">3.257</div>
             <div class="canal-sub">envíos</div>
-            <div class="canal-pct" id="scPct" style="color:#077C14;font-size:28px;font-weight:700;margin-top:6px">68 %</div>
+            <div class="canal-pct" id="scPct" style="color:#15803D;font-size:28px;font-weight:700;margin-top:6px">68 %</div>
           </div>
           <div class="canal-pill">
             <div class="canal-name">TiendaNube</div>
@@ -2351,7 +2396,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="card-header">
         <span class="card-title">Resultado mensual por centro de costo</span>
         <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-          <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)"><span style="width:12px;height:12px;background:#077C14;display:inline-block;border-radius:2px"></span>MiVia &amp; Recargas</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)"><span style="width:12px;height:12px;background:#15803D;display:inline-block;border-radius:2px"></span>MiVia &amp; Recargas</span>
           <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)"><span style="width:12px;height:12px;background:#1565C0;display:inline-block;border-radius:2px"></span>Marketplace</span>
         </span>
       </div>
@@ -2420,8 +2465,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <tr style="height:6px"><td colspan="12"></td></tr>
 
           <!-- MIVIA -->
-          <tr class="pl-pivot-section-hdr" style="background:#E8F5E9">
-            <td colspan="12" class="pl-pivot-section-label" style="color:var(--g1);background:#E8F5E9">💳 MIVIA &amp; RECARGAS</td>
+          <tr class="pl-pivot-section-hdr" style="background:#DCFCE7">
+            <td colspan="12" class="pl-pivot-section-label" style="color:var(--g1);background:#DCFCE7">💳 MIVIA &amp; RECARGAS</td>
           </tr>
           <tr class="pl-pivot-row">
             <td class="pl-pivot-label">↑ Recargas</td>
@@ -3335,8 +3380,8 @@ function setPeriod(p, clickedTab) {
         data: {
           labels: evoLbls,
           datasets: [{ label:'Recargas ($M)', data: evoFull,
-            backgroundColor: evoFull.map((_,i)=> i===evoFull.length-1 ? '#077C14' : 'rgba(7,124,20,.35)'),
-            borderColor:'#004D0A', borderWidth:1, borderRadius:8 }]
+            backgroundColor: evoFull.map((_,i)=> i===evoFull.length-1 ? '#16A34A' : '#A7F3D0'),
+            borderColor:'#14532D', borderWidth:1, borderRadius:8 }]
         },
         options: {
           responsive:true, maintainAspectRatio:true,
@@ -3346,7 +3391,7 @@ function setPeriod(p, clickedTab) {
           },
           scales:{
             x:{ grid:{display:false}, ticks:{font:{size:13}} },
-            y:{ grid:{color:'#E8F5E9'}, ticks:{callback:v=>'$'+v+'M', font:{size:11}} }
+            y:{ grid:{color:'#DCFCE7'}, ticks:{callback:v=>'$'+v+'M', font:{size:11}} }
           }
         },
         plugins:[{
@@ -3356,25 +3401,25 @@ function setPeriod(p, clickedTab) {
             data.datasets[0].data.forEach((val,i) => {
               const px = x.getPixelForValue(i), py = y.getPixelForValue(val);
               c.save(); c.font='bold 13px -apple-system,sans-serif';
-              c.fillStyle='#077C14'; c.textAlign='center';
+              c.fillStyle='#15803D'; c.textAlign='center';
               c.fillText('$'+val+'M', px, py-10); c.restore();
             });
             c.save(); c.font='bold 14px -apple-system,sans-serif';
-            c.fillStyle='#004D0A'; c.textAlign='right';
+            c.fillStyle='#14532D'; c.textAlign='right';
             c.fillText('Total: '+d.rec.val, chart.width-12, 18); c.restore();
           }
         }]
       };
     } else {
       const grad = ctx.createLinearGradient(0,0,0,300);
-      grad.addColorStop(0,'rgba(7,124,20,.2)'); grad.addColorStop(1,'rgba(7,124,20,.01)');
+      grad.addColorStop(0,'rgba(21,128,61,.2)'); grad.addColorStop(1,'rgba(21,128,61,.01)');
       config = {
         type:'line',
         data:{ labels:evoLbls, datasets:[{
           label:'Recargas ($M)', data:evoFull,
-          borderColor:'#077C14', borderWidth:2.5,
+          borderColor:'#15803D', borderWidth:2.5,
           pointRadius: evoFull.map((v,i)=> { const li=evoFull.map((x,j)=>x!=null?j:-1).reduce((a,b)=>b>a?b:a,-1); return i===li?7:0; }),
-          pointBackgroundColor:'#077C14',
+          pointBackgroundColor:'#15803D',
           fill:true, backgroundColor:grad, tension:.4
         }]},
         options:{
@@ -3393,7 +3438,7 @@ function setPeriod(p, clickedTab) {
                 });
               }
             },
-            y:{ grid:{color:'#E8F5E9'}, ticks:{callback:v=>'$'+v+'M', font:{size:11}} }
+            y:{ grid:{color:'#DCFCE7'}, ticks:{callback:v=>'$'+v+'M', font:{size:11}} }
           }
         },
         plugins:[{
@@ -3409,14 +3454,14 @@ function setPeriod(p, clickedTab) {
             c.save(); c.font='bold 13px -apple-system,sans-serif';
             const tw=c.measureText(label).width, pw=tw+20, ph=26, pr=6;
             const bx=px-pw/2, by=py-ph-12;
-            c.shadowColor='rgba(7,124,20,.25)'; c.shadowBlur=8; c.shadowOffsetY=2;
+            c.shadowColor='rgba(21,128,61,.25)'; c.shadowBlur=8; c.shadowOffsetY=2;
             c.beginPath(); c.roundRect(bx,by,pw,ph,pr);
-            c.fillStyle='#077C14'; c.fill(); c.shadowBlur=0;
+            c.fillStyle='#15803D'; c.fill(); c.shadowBlur=0;
             c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle';
             c.fillText(label, px, by+ph/2);
             c.beginPath(); c.setLineDash([3,3]);
             c.moveTo(px,by+ph); c.lineTo(px,py-8);
-            c.strokeStyle='rgba(7,124,20,.4)'; c.lineWidth=1; c.stroke();
+            c.strokeStyle='rgba(21,128,61,.4)'; c.lineWidth=1; c.stroke();
             c.setLineDash([]); c.restore();
           }
         }]
@@ -3444,7 +3489,7 @@ function setPeriod(p, clickedTab) {
       const displayVal = item.val !== undefined ? item.val : item.v;
       row.innerHTML = `<div class="rank-num">${i+1}</div>
         <div class="rank-label" title="${item.n || 'Sin nombre'}">${item.n || 'Sin nombre'}</div>
-        <div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${i===0?'#077C14':i<3?'#22C55E':'#86EFAC'}"></div></div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${i===0?'#15803D':i<3?'#22C55E':'#86EFAC'}"></div></div>
         <div class="rank-val">${displayVal}</div>`;
       c.appendChild(row);
     });
@@ -3463,7 +3508,7 @@ function setPeriod(p, clickedTab) {
       row.className = 'rank-row';
       row.innerHTML = `<div class="rank-num">${i+1}</div>
         <div class="rank-label" title="${item.n || 'Sin nombre'}">${item.n || 'Sin nombre'}</div>
-        <div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${i===0?'#077C14':i<3?'#22C55E':'#86EFAC'}"></div></div>
+        <div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${i===0?'#15803D':i<3?'#22C55E':'#86EFAC'}"></div></div>
         <div class="rank-val">${item.v}</div>`;
       c.appendChild(row);
     });
@@ -3571,17 +3616,17 @@ function makeLastPointPlugin(canvasId) {
       const tw = c.measureText(label).width;
       const pw = tw + 20; const ph = 26; const pr = 6;
       const bx = px - pw / 2; const by = py - ph - 12;
-      c.shadowColor = 'rgba(7,124,20,.25)';
+      c.shadowColor = 'rgba(21,128,61,.25)';
       c.shadowBlur = 8; c.shadowOffsetY = 2;
       c.beginPath();
       c.roundRect(bx, by, pw, ph, pr);
-      c.fillStyle = '#077C14'; c.fill();
+      c.fillStyle = '#15803D'; c.fill();
       c.shadowBlur = 0;
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(label, px, by + ph / 2);
       c.beginPath(); c.setLineDash([3,3]);
       c.moveTo(px, by + ph); c.lineTo(px, py - 8);
-      c.strokeStyle = 'rgba(7,124,20,.4)'; c.lineWidth = 1; c.stroke();
+      c.strokeStyle = 'rgba(21,128,61,.4)'; c.lineWidth = 1; c.stroke();
       c.setLineDash([]); c.restore();
     }
   };
@@ -3590,8 +3635,8 @@ function makeLastPointPlugin(canvasId) {
 const evoOpts = (canvasId) => {
   const ctx = document.getElementById(canvasId).getContext('2d');
   const grad = ctx.createLinearGradient(0,0,0,300);
-  grad.addColorStop(0,'rgba(7,124,20,.2)');
-  grad.addColorStop(1,'rgba(7,124,20,.01)');
+  grad.addColorStop(0,'rgba(21,128,61,.2)');
+  grad.addColorStop(1,'rgba(21,128,61,.01)');
   const _initKey = 'abr';
   const initData = (PERIODOS[_initKey] || PERIODOS.mar).evo;
   const initLabels = (PERIODOS[_initKey] || PERIODOS.mar).evoLabels;
@@ -3599,9 +3644,9 @@ const evoOpts = (canvasId) => {
     type:'line',
     data:{ labels: initLabels, datasets:[{
       label:'Recargas ($M)', data: initData,
-      borderColor:'#077C14', borderWidth:2.5,
+      borderColor:'#15803D', borderWidth:2.5,
       pointRadius: initData.map((v,i) => { const li=initData.map((x,j)=>x!=null?j:-1).reduce((a,b)=>b>a?b:a,-1); return i===li?7:0; }),
-      pointBackgroundColor:'#077C14',
+      pointBackgroundColor:'#15803D',
       fill:true, backgroundColor:grad, tension:.4
     }]},
     options:{
@@ -3622,7 +3667,7 @@ const evoOpts = (canvasId) => {
                 });
               }
             },
-        y:{ grid:{color:'#E8F5E9'}, ticks:{callback:v=>'$'+v+'M', font:{size:11}} }
+        y:{ grid:{color:'#DCFCE7'}, ticks:{callback:v=>'$'+v+'M', font:{size:11}} }
       }
     },
     plugins:[makeLastPointPlugin(canvasId)]
@@ -3801,9 +3846,9 @@ new Chart(document.getElementById('chartVend').getContext('2d'), {
     labels: vendLabels,
     datasets:[
       { label:'Altas MiVia', data: vendMiVia,
-        backgroundColor:'rgba(7,124,20,.5)', borderRadius:4, order:2 },
+        backgroundColor:'rgba(21,128,61,.5)', borderRadius:4, order:2 },
       { label:'Altas Vía Compras', data: vendVC,
-        backgroundColor:'#077C14', borderRadius:4, order:1 }
+        backgroundColor:'#15803D', borderRadius:4, order:1 }
     ]
   },
   options:{
@@ -3811,7 +3856,7 @@ new Chart(document.getElementById('chartVend').getContext('2d'), {
     plugins:{ legend:{position:'top', labels:{font:{size:12}, boxWidth:12}} },
     scales:{
       x:{grid:{display:false}, ticks:{font:{size:10}, maxRotation:45}},
-      y:{grid:{color:'#E8F5E9'}, ticks:{font:{size:11}}}
+      y:{grid:{color:'#DCFCE7'}, ticks:{font:{size:11}}}
     }
   }
 });
@@ -3838,7 +3883,7 @@ new Chart(document.getElementById('chartAltasHist').getContext('2d'), {
     },
     scales: {
       x: { grid:{display:false}, ticks:{font:{size:11}} },
-      y: { grid:{color:'#E8F5E9'}, ticks:{font:{size:11}}, beginAtZero:true }
+      y: { grid:{color:'#DCFCE7'}, ticks:{font:{size:11}}, beginAtZero:true }
     }
   }
 });
@@ -3859,7 +3904,7 @@ function buildRanking(containerId, items, maxVal, showSecondary) {
           <div class="rank-bar" style="width:${pct2}%;background:#AFA9EC;max-width:100%"></div>
         </div>` : ''}
         <div class="rank-bar-wrap">
-          <div class="rank-bar" style="width:${pct}%;background:${i===0?'#077C14':i<3?'#22C55E':'#86EFAC'}"></div>
+          <div class="rank-bar" style="width:${pct}%;background:${i===0?'#15803D':i<3?'#22C55E':'#86EFAC'}"></div>
         </div>
       </div>
       <div class="rank-val">${d.val !== undefined ? d.val : d.v}</div>`;
@@ -3869,7 +3914,7 @@ function buildRanking(containerId, items, maxVal, showSecondary) {
     c.insertAdjacentHTML('beforeend',`
       <div style="display:flex;gap:16px;margin-top:12px">
         <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray)"><div style="width:10px;height:10px;border-radius:2px;background:#AFA9EC"></div>Feb 2026</div>
-        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray)"><div style="width:10px;height:10px;border-radius:2px;background:#077C14"></div>Mar 2026</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray)"><div style="width:10px;height:10px;border-radius:2px;background:#15803D"></div>Mar 2026</div>
       </div>`);
   }
 }
@@ -3905,7 +3950,7 @@ function buildRecRanking(containerId, items, velItems) {
     row.innerHTML = `
       <div class="rank-num">${i+1}</div>
       <div class="rank-label" title="${d.n}">${d.n}</div>
-      <div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${i===0?'#077C14':i<3?'#22C55E':'#86EFAC'}"></div></div>
+      <div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${i===0?'#15803D':i<3?'#22C55E':'#86EFAC'}"></div></div>
       <div class="rank-val">${d.val}</div>
       ${velHtml}`;
     c.appendChild(row);
@@ -3947,7 +3992,7 @@ new Chart(document.getElementById('chartPL').getContext('2d'), {
       {
         label: 'MiVia & Recargas',
         data: [370.4, 319.9, 397.0, 395.8, 516.4, 514.1, 614.7, 562.9, 643.7, 561.1],
-        backgroundColor: '#077C14',
+        backgroundColor: '#15803D',
         borderRadius: 4,
         stack: 'resultado'
       },
@@ -3973,7 +4018,7 @@ new Chart(document.getElementById('chartPL').getContext('2d'), {
     },
     scales: {
       x: { grid: { display: false }, stacked: true, ticks: { font: { size: 11 } } },
-      y: { grid: { color: '#E8F5E9' }, stacked: true, ticks: { callback: v => '$'+v+'M', font: { size: 11 } } }
+      y: { grid: { color: '#DCFCE7' }, stacked: true, ticks: { callback: v => '$'+v+'M', font: { size: 11 } } }
     }
   }
 });
@@ -4187,7 +4232,7 @@ const clarityData = {
     dispositivo: { Mobile: 71.94, Desktop: 25.9, Tablet: 2.16, Other: 0.0 }
   }
 };
-const clarityColors = { Referral:'#077C14', 'Búsqueda orgánica':'#22C55E', Directo:'#86EFAC', Pauta:'#1565C0', Social:'#F57F17', Otros:'#9CA3AF', Email:'#8B5CF6', Display:'#EC4899' };
+const clarityColors = { Referral:'#15803D', 'Búsqueda orgánica':'#22C55E', Directo:'#86EFAC', Pauta:'#1565C0', Social:'#F57F17', Otros:'#9CA3AF', Email:'#8B5CF6', Display:'#EC4899' };
 let chartUsuariosInst=null, chartOrigenInst=null, chartSellersInst=null;
 
 function buildClaritySection(period) {
@@ -4209,11 +4254,11 @@ function buildClaritySection(period) {
     if (chartUsuariosInst) chartUsuariosInst.destroy();
     chartUsuariosInst = new Chart(ctxU.getContext('2d'), {
       type:'doughnut',
-      data:{ labels:['Nuevos','Recurrentes'], datasets:[{ data:[d.nuevos,d.recurrentes], backgroundColor:['#077C14','#86EFAC'], borderWidth:0, hoverOffset:4 }] },
+      data:{ labels:['Nuevos','Recurrentes'], datasets:[{ data:[d.nuevos,d.recurrentes], backgroundColor:['#15803D','#86EFAC'], borderWidth:0, hoverOffset:4 }] },
       options:{ cutout:'70%', plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.parsed}%`}} } }
     });
     document.getElementById('legend-usuarios').innerHTML =
-      `<div class="clarity-legend-item"><div class="clarity-legend-dot" style="background:#077C14"></div>Nuevos ${d.nuevos}%</div>
+      `<div class="clarity-legend-item"><div class="clarity-legend-dot" style="background:#15803D"></div>Nuevos ${d.nuevos}%</div>
        <div class="clarity-legend-item"><div class="clarity-legend-dot" style="background:#86EFAC"></div>Recurrentes ${d.recurrentes}%</div>`;
   }
 
@@ -4258,7 +4303,7 @@ function buildSellersChart(sellers) {
 
 // ── SESIONES POR DISPOSITIVO — gráfico de barras apiladas mes a mes ──────────
 let chartDispInst = null;
-const dispColors = { Mobile:'#077C14', Desktop:'#1565C0', Tablet:'#F57F17' };
+const dispColors = { Mobile:'#15803D', Desktop:'#1565C0', Tablet:'#F57F17' };
 
 function buildDispChart() {
   const ctx = document.getElementById('chartDisp');
@@ -4282,7 +4327,7 @@ function buildDispChart() {
     data: {
       labels,
       datasets: [
-        { label:'Mobile',  data:mobile,  backgroundColor:'#077C14', stack:'d', borderRadius:3, borderSkipped:false },
+        { label:'Mobile',  data:mobile,  backgroundColor:'#15803D', stack:'d', borderRadius:3, borderSkipped:false },
         { label:'Desktop', data:desktop, backgroundColor:'#1565C0', stack:'d', borderRadius:3, borderSkipped:false },
         { label:'Tablet',  data:tablet,  backgroundColor:'#F57F17', stack:'d', borderRadius:3, borderSkipped:false },
       ]
@@ -4380,7 +4425,7 @@ function buildCatsRanking(period) {
       <div class="cat-num">${i+1}</div>
       <div class="cat-name" title="${cat.n}">${cat.n}</div>
       <div class="cat-bar-wrap">
-        <div class="cat-bar" style="width:${Math.round(cat.pct/maxPct*100)}%;background:${i===0?'#077C14':i<3?'#22C55E':'#86EFAC'}"></div>
+        <div class="cat-bar" style="width:${Math.round(cat.pct/maxPct*100)}%;background:${i===0?'#15803D':i<3?'#22C55E':'#86EFAC'}"></div>
       </div>
       <div class="cat-pct">${cat.pct}%</div>
     </div>`).join('');
