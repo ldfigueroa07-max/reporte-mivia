@@ -1543,7 +1543,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <div class="sidebar-footer">
     <div class="update-badge">
       <div class="update-label">Última actualización</div>
-      <div class="update-date"><span class="update-dot"></span>04 Dic 2026</div>
+      <div class="update-date"><span class="update-dot"></span>16 Dic 2026</div>
     </div>
   </div>
 </aside>
@@ -1593,7 +1593,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="mobile-menu-footer">
       <div class="update-badge">
         <div class="update-label">Última actualización</div>
-        <div class="update-date"><span class="update-dot"></span>04 Dic 2026</div>
+        <div class="update-date"><span class="update-dot"></span>16 Dic 2026</div>
       </div>
     </div>
   </div>
@@ -1627,6 +1627,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button class="period-btn" onclick="setPeriodAll('q1',2026,this)">Q1</button>
         <button class="period-btn" onclick="setPeriodAll('q2',2026,this)">Q2</button>
         <button class="period-btn" onclick="setPeriodAll('q3',2026,this)">Q3</button>
+        <button class="period-btn" onclick="setPeriodAll('q4',2026,this)">Q4</button>
         <div class="period-sep"></div>
         <button class="period-btn" onclick="setPeriodAll('acumulado',2026,this)">Acumulado</button>
       </div>
@@ -1691,7 +1692,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="acum-sep" style="width:1px;height:40px;background:rgba(255,255,255,.15);flex-shrink:0"></div>
       <div style="text-align:center;min-width:0">
         <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:4px">MESES CONSECUTIVOS</div>
-        <div id="mesesConsec" style="font-size:32px;font-weight:700;color:#fff">33</div>
+        <div id="mesesConsec" style="font-size:32px;font-weight:700;color:#fff">34</div>
       </div>
     </div>
 
@@ -1772,6 +1773,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button class="period-btn" onclick="setPeriodAll('q1',2026,this)">Q1</button>
         <button class="period-btn" onclick="setPeriodAll('q2',2026,this)">Q2</button>
         <button class="period-btn" onclick="setPeriodAll('q3',2026,this)">Q3</button>
+        <button class="period-btn" onclick="setPeriodAll('q4',2026,this)">Q4</button>
         <div class="period-sep"></div>
         <button class="period-btn" onclick="setPeriodAll('acumulado',2026,this)">Acumulado</button>
       </div>
@@ -1858,6 +1860,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button class="period-btn" onclick="setPeriodAll('q1',2026,this)">Q1</button>
         <button class="period-btn" onclick="setPeriodAll('q2',2026,this)">Q2</button>
         <button class="period-btn" onclick="setPeriodAll('q3',2026,this)">Q3</button>
+        <button class="period-btn" onclick="setPeriodAll('q4',2026,this)">Q4</button>
         <div class="period-sep"></div>
         <button class="period-btn" onclick="setPeriodAll('acumulado',2026,this)">Acumulado</button>
       </div>
@@ -1933,7 +1936,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="ce-note" id="svcNote"></div>
       <div class="part-section" id="svcPartSection">
-        <div class="part-section-title">Participación por canal — Ene–Oct 2026</div>
+        <div class="part-section-title">Participación por canal — Ene–Dic 2026</div>
         <div class="part-pills">
           <div class="part-pill part-pill-sc">
             <div class="part-pill-name">Seller Center</div>
@@ -1996,6 +1999,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button class="period-btn" onclick="setPeriodAll('q1',2026,this)">Q1</button>
         <button class="period-btn" onclick="setPeriodAll('q2',2026,this)">Q2</button>
         <button class="period-btn" onclick="setPeriodAll('q3',2026,this)">Q3</button>
+        <button class="period-btn" onclick="setPeriodAll('q4',2026,this)">Q4</button>
         <div class="period-sep"></div>
         <button class="period-btn" onclick="setPeriodAll('acumulado',2026,this)">Acumulado</button>
       </div>
@@ -2128,6 +2132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button class="period-btn" onclick="setPeriodAll('q1',2026,this)">Q1</button>
         <button class="period-btn" onclick="setPeriodAll('q2',2026,this)">Q2</button>
         <button class="period-btn" onclick="setPeriodAll('q3',2026,this)">Q3</button>
+        <button class="period-btn" onclick="setPeriodAll('q4',2026,this)">Q4</button>
         <div class="period-sep"></div>
         <button class="period-btn" onclick="setPeriodAll('acumulado',2026,this)">Acumulado</button>
       </div>
@@ -2211,7 +2216,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearRanges = {
     '2024':{idxs:[0,1,2,3,4,5,6,7,8,9],label:'2024 (Mar–Dic)'},
     '2025':{idxs:[10,11,12,13,14,15,16,17,18,19,20,21],label:'2025 (Año completo)'},
-    '2026':{idxs:[22,23,24,25,26,27,28,29,30,31,32],label:'2026 (Ene–Nov S2)'}
+    '2026':{idxs:[22,23,24,25,26,27,28,29,30,31,32,33],label:'2026 (Ene–Dic parcial)'}
   };
   const acumulado = {};
   ams.forEach(am => { acumulado[am] = values[am].reduce((a,b)=>a+b,0); });
@@ -2789,7 +2794,7 @@ const PERIODOS = {
     ing: { val: '$1.992.098', v1: 'Comisiones Julio 2026', v2: '35 transacciones', up1: true, up2: true },
     env: { val: '10.120', v1: 'Mes completo', v2: '', up1: true, up2: false },
     bul: { val: '28.275', v1: 'Mes completo', v2: '', up1: true, up2: false },
-    acum: '$6.688,1M', acum_label: 'Acumulado desde lanzamiento',
+    acum: '$6.632,3M', acum_label: 'Acumulado desde lanzamiento',
     sc_pct: 65, sc_val: '6.584', tn_pct: 26, tn_val: '2.636', ur_pct: 9, ur_val: '900',
     evo: [0.7,2.24,3.56,27.12,70.08,66.78,75.15,160.14,230.52,184.51,176.16,161.63,220.89,183.95,198.37,179.64,194.11,175.34,251.16,300.5,284.15,264.79,383.31,332.18,409.2,415.42,528.2,526.0,626.5],
     evoLabels: ['Mar24','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene25','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb26','Mar26','Abr26','May26','Jun26','Jul26'],
@@ -2809,7 +2814,7 @@ const PERIODOS = {
     ing: { val: '$1.629.860', v1: 'Fee envíos MP — Agosto 2026', v2: '27 guías (2 pendientes en FCG futuros)', up1: false, up2: false },
     env: { val: '10.068', v1: 'Mes completo', v2: '', up1: false, up2: false },
     bul: { val: '31.640', v1: 'Mes completo', v2: '', up1: false, up2: false },
-    acum: '$6.814,6M', acum_label: 'Acumulado desde lanzamiento',
+    acum: '$7.207,4M', acum_label: 'Acumulado desde lanzamiento',
     sc_pct: 68, sc_val: '6.877', tn_pct: 24, tn_val: '2.407', ur_pct: 8, ur_val: '784',
     evo: [0.7,2.24,3.56,27.12,70.08,66.78,75.15,160.14,230.52,184.51,176.16,161.63,220.89,183.95,198.37,179.64,194.11,175.34,251.16,300.5,284.15,264.79,383.31,332.18,409.2,415.42,528.2,526.0,626.5,575.12],
     evoLabels: ['Mar24','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene25','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb26','Mar26','Abr26','May26','Jun26','Jul26','Ago26'],
@@ -2829,7 +2834,7 @@ const PERIODOS = {
     ing: { val: '$1.175.192', v1: 'Fee envíos MP — Dic 2026 (parcial)', v2: '16 guías', up1: false, up2: false },
     env: { val: '6.984', v1: 'Dic 2026 — parcial al 16 Dic', v2: 'vs Nov: −5.794 (−45%)', up1: false, up2: false },
     bul: { val: '15.930', v1: 'Dic 2026 — parcial al 16 Dic', v2: 'vs Nov: −14.092 (−47%)', up1: false, up2: false },
-    acum: '$8.842,0M', acum_label: 'Acumulado desde lanzamiento',
+    acum: '$9.593,7M', acum_label: 'Acumulado desde lanzamiento',
     sc_pct: 67, sc_val: '4.701', tn_pct: 22, tn_val: '1.522', ur_pct: 11, ur_val: '761',
     evo: [0.7,2.24,3.56,27.12,70.08,66.78,75.15,160.14,230.52,184.51,176.16,161.63,220.89,183.95,198.37,179.64,194.11,175.34,251.16,300.5,284.15,264.79,383.31,332.18,409.2,415.42,528.2,526.0,626.5,575.12,653.77,572.87,737.6,422.07],
     evoLabels: ['Mar24','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene25','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb26','Mar26','Abr26','May26','Jun26','Jul26','Ago26','Sep26','Oct26','Nov26','Dic26'],
@@ -2849,7 +2854,7 @@ const PERIODOS = {
     ing: { val: '$3.150.600', v1: 'Fee envíos MP — Nov 2026', v2: '45 guías', up1: false, up2: false },
     env: { val: '12.778', v1: 'Nov 2026 — Cierre', v2: '', up1: false, up2: false },
     bul: { val: '30.022', v1: 'Nov 2026 — Cierre', v2: '', up1: false, up2: false },
-    acum: '$8.419,9M', acum_label: 'Acumulado desde lanzamiento',
+    acum: '$9.171,7M', acum_label: 'Acumulado desde lanzamiento',
     sc_pct: 69, sc_val: '8.885', tn_pct: 23, tn_val: '2.902', ur_pct: 8, ur_val: '991',
     evo: [0.7,2.24,3.56,27.12,70.08,66.78,75.15,160.14,230.52,184.51,176.16,161.63,220.89,183.95,198.37,179.64,194.11,175.34,251.16,300.5,284.15,264.79,383.31,332.18,409.2,415.42,528.2,526.0,626.5,575.12,653.77,572.87,737.6,null],
     evoLabels: ['Mar24','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene25','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb26','Mar26','Abr26','May26','Jun26','Jul26','Ago26','Sep26','Oct26','Nov26','Dic26'],
@@ -2869,7 +2874,7 @@ const PERIODOS = {
     ing: { val: '$2.048.380', v1: 'Fee envíos MP — Oct 2026', v2: '39 guías', up1: false, up2: false },
     env: { val: '10.193', v1: 'Oct 2026 — Cierre', v2: '', up1: false, up2: false },
     bul: { val: '26.365', v1: 'Oct 2026 — Cierre', v2: '', up1: false, up2: false },
-    acum: '$7.682,3M', acum_label: 'Acumulado desde lanzamiento',
+    acum: '$8.434,1M', acum_label: 'Acumulado desde lanzamiento',
     sc_pct: 67, sc_val: '6.818', tn_pct: 25, tn_val: '2.558', ur_pct: 8, ur_val: '817',
     evo: [0.7,2.24,3.56,27.12,70.08,66.78,75.15,160.14,230.52,184.51,176.16,161.63,220.89,183.95,198.37,179.64,194.11,175.34,251.16,300.5,284.15,264.79,383.31,332.18,409.2,415.42,528.2,526.0,626.5,575.12,653.77,572.87,204.8,null],
     evoLabels: ['Mar24','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene25','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb26','Mar26','Abr26','May26','Jun26','Jul26','Ago26','Sep26','Oct26','Nov26','Dic26'],
@@ -2889,7 +2894,7 @@ const PERIODOS = {
     ing: { val: '$3.699.333', v1: 'Fee envíos MP — Sep 2026', v2: '45 guías', up1: true, up2: false },
     env: { val: '9.949', v1: 'Sep 2026 — S5', v2: '', up1: false, up2: false },
     bul: { val: '25.429', v1: 'Sep 2026 — S5', v2: '', up1: false, up2: false },
-    acum: '$7.178,5M', acum_label: 'Acumulado desde lanzamiento',
+    acum: '$7.861,2M', acum_label: 'Acumulado desde lanzamiento',
     sc_pct: 68, sc_val: '6.766', tn_pct: 24, tn_val: '2.341', ur_pct: 8, ur_val: '842',
     evo: [0.7,2.24,3.56,27.12,70.08,66.78,75.15,160.14,230.52,184.51,176.16,161.63,220.89,183.95,198.37,179.64,194.11,175.34,251.16,300.5,284.15,264.79,383.31,332.18,409.2,415.42,528.2,526.0,626.5,575.12,653.77],
     evoLabels: ['Mar24','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene25','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb26','Mar26','Abr26','May26','Jun26','Jul26','Ago26','Sep26','Oct26','Nov26','Dic26'],
@@ -2983,7 +2988,7 @@ const PERIODOS = {
     ing: { val: '$7.321.291', v1: 'Fee envíos MP — Q3 2026', v2: 'Jul+Ago+Sep', up1: true, up2: true },
     env: { val: '30.137', v1: 'Q3 — Jul + Ago + Sep', v2: '', up1: true, up2: false },
     bul: { val: '85.344', v1: 'Q3 — Jul + Ago + Sep', v2: '', up1: true, up2: false },
-    acum: '$7.178,5M', acum_label: 'Acumulado desde lanzamiento',
+    acum: '$7.861,2M', acum_label: 'Acumulado desde lanzamiento',
     sc_pct: 67, sc_val: '20.227', tn_pct: 24, tn_val: '7.384', ur_pct: 8, ur_val: '2.526',
     evo: [626.5, 575.12, 653.77, null, null, null],
     evoLabels: ["Julio 2026", "Agosto 2026", "Septiembre 2026", "Octubre 2026", "Noviembre 2026", "Diciembre 2026"],
@@ -2996,6 +3001,27 @@ const PERIODOS = {
     topSellers: [{n:"COOPERATIVA DE TRABAJO PROFEGA LIMITADA",v:79.85,val:"$79,9M"},{n:"MUNDO OBRA",v:25.98,val:"$26,0M"},{n:"CIRIATO",v:4.81,val:"$4,8M"},{n:"ECOTECN",v:1.86,val:"$1,9M"},{n:"FERRETERIA LOS FRESNOS",v:0.57,val:"$0,6M"}],
     showDiag: false,
     topRecVel: [{n:"ROBERTO PICCA E HIJOS S.A.S.",v:364.41,val:"$364,4M",hs:5.2,dias:0.2},{n:"AUDISIO FERNANDO Y FEDERICO",v:92.52,val:"$92,5M",hs:8.1,dias:0.3},{n:"Magnolias",v:67.63,val:"$67,6M",hs:152.4,dias:6.3},{n:"METALURGICACDG S.A",v:59.45,val:"$59,5M",hs:30.9,dias:1.3},{n:"El Madero S.A.S",v:50.02,val:"$50,0M",hs:11.0,dias:0.5},{n:"INDUSTRIAS METALURGICAS CESTARI SRL",v:49.80,val:"$49,8M",hs:null,dias:null},{n:"LARAIGNEE CARLOS",v:35.20,val:"$35,2M",hs:33.9,dias:1.4},{n:"GRUPO DECO HOME",v:28.57,val:"$28,6M",hs:68.5,dias:2.9},{n:"MIJORMI SRL",v:23.40,val:"$23,4M",hs:75.8,dias:3.2},{n:"FRANMAROL SA",v:20.36,val:"$20,4M",hs:170.5,dias:7.1}],
+  },
+  q4: {
+    label: 'Q4 2026', sub: 'Q4 2026 — Oct + Nov + Dic · Dic parcial al 16 Dic',
+    rec: { val: '$1.732,5M', v1: 'Oct $572,9M · Nov $737,6M · Dic* $422,1M', v2: 'vs Q3: −$122,9M (−7%) · *Dic parcial', up1: false, up2: false },
+    mp:  { val: '$68,0M', v1: 'Oct $27,9M · Nov $30,6M · Dic* $9,5M', v2: 'vs Q3: −$61,7M (−48%) · *Dic parcial', up1: false, up2: false },
+    ing: { val: '$6.374.172', v1: 'Fee envíos MP — Q4 2026', v2: 'Oct+Nov+Dic*', up1: false, up2: false },
+    env: { val: '29.955', v1: 'Q4 — Oct + Nov + Dic*', v2: 'vs Q3: −182 (−1%)', up1: false, up2: false },
+    bul: { val: '72.317', v1: 'Q4 — Oct + Nov + Dic*', v2: 'vs Q3: −13.027 (−15%)', up1: false, up2: false },
+    acum: '$9.593,7M', acum_label: 'Acumulado desde lanzamiento',
+    sc_pct: 68, sc_val: '20.404', tn_pct: 23, tn_val: '6.982', ur_pct: 9, ur_val: '2.569',
+    evo: [572.87, 737.6, 422.07],
+    evoLabels: ["Octubre 2026", "Noviembre 2026", "Diciembre 2026"],
+    chartType: 'bar',
+    mp_ventas: '$68,0M', mp_ordenes: '~', mp_ticket: '—', mp_units: '—',
+    pl_mp_resultado: '—', pl_mp_margen: '—', pl_mivia_resultado: '—', pl_mivia_margen: '—',
+    topRec: [{n:"ROBERTO PICCA E HIJOS S.A.S.",v:359.02,val:"$359,0M"},{n:"AUDISIO FERNANDO Y FEDERICO",v:102.98,val:"$103,0M"},{n:"MATIAS JAVIER ANDRES",v:96.47,val:"$96,5M"},{n:"Magnolias",v:80.38,val:"$80,4M"},{n:"El Madero S.A.S",v:77.88,val:"$77,9M"},{n:"METALURGICACDG S.A",v:64.16,val:"$64,2M"},{n:"MIJORMI SRL",v:45.76,val:"$45,8M"},{n:"GRUPO DECO HOME",v:37.96,val:"$38,0M"},{n:"FRANMAROL SA",v:31.99,val:"$32,0M"},{n:"POPEYE PROBIKE",v:23.20,val:"$23,2M"}],
+    topEnv: [{n:"MATIAS JAVIER ANDRES",v:2769,val:"2.769"},{n:"METALURGICACDG S.A",v:2559,val:"2.559"},{n:"geraldine",v:1100,val:"1.100"},{n:"pamela",v:1040,val:"1.040"},{n:"BYT QUIMICA SRL",v:896,val:"896"},{n:"MIJORMI SRL",v:762,val:"762"},{n:"POPEYE PROBIKE",v:738,val:"738"},{n:"FRANMAROL S.A.",v:534,val:"534"},{n:"El Outlet Aberturas y Muebles",v:479,val:"479"},{n:"GABRIEL OSCAR FOGOLIN",v:479,val:"479"}],
+    topLoc: [{n:"Neuquén",v:360},{n:"Córdoba",v:350},{n:"Mendoza",v:290},{n:"Rosario",v:260},{n:"Bariloche",v:223},{n:"Bahía Blanca",v:221},{n:"Salta",v:216},{n:"San Juan",v:201},{n:"Santa Fe",v:193},{n:"San Miguel de Tucumán",v:181},{n:"La Plata",v:178},{n:"Comodoro Rivadavia",v:174},{n:"Paraná",v:166},{n:"Santa Rosa",v:139},{n:"Posadas",v:138}],
+    topSellers: [{n:"COOPERATIVA DE TRABAJO PROFEGA LIMITADA",v:29.45,val:"$29,4M"},{n:"MUNDO OBRA",v:13.82,val:"$13,8M"},{n:"CIRIATO",v:8.77,val:"$8,8M"},{n:"ECOTECN",v:5.52,val:"$5,5M"},{n:"NORTESHOPS",v:1.94,val:"$1,9M"}],
+    showDiag: false,
+    topRecVel: [{n:"ROBERTO PICCA E HIJOS S.A.S.",v:359.02,val:"$359,0M",hs:5.4,dias:0.2},{n:"AUDISIO FERNANDO Y FEDERICO",v:102.98,val:"$103,0M",hs:2.3,dias:0.1},{n:"MATIAS JAVIER ANDRES",v:96.47,val:"$96,5M",hs:5.3,dias:0.2},{n:"Magnolias",v:80.38,val:"$80,4M",hs:10.3,dias:0.4},{n:"El Madero S.A.S",v:77.88,val:"$77,9M",hs:8.2,dias:0.3},{n:"METALURGICACDG S.A",v:64.16,val:"$64,2M",hs:7.1,dias:0.3},{n:"MIJORMI SRL",v:45.76,val:"$45,8M",hs:8.7,dias:0.4},{n:"GRUPO DECO HOME",v:37.96,val:"$38,0M",hs:10.0,dias:0.4},{n:"FRANMAROL SA",v:31.99,val:"$32,0M",hs:12.0,dias:0.5},{n:"POPEYE PROBIKE",v:23.20,val:"$23,2M",hs:7.2,dias:0.3}],
   },
   q1: {
     label: 'Q1 2026', sub: 'Enero + Febrero + Marzo 2026',
@@ -3060,7 +3086,7 @@ const PERIODOS = {
     ing: { val: '$19.702.609', v1: 'Fee envíos MP — 2026 YTD', v2: 'Ene–Dic 2026 (Dic parcial)', up1: false, up2: false },
     env: { val: '111.212', v1: 'Ene–Dic 2026 (Dic parcial)', v2: '▲ vs Acum 2025', up1: true, up2: true },
     bul: { val: '284.162', v1: 'Ene–Dic 2026 (Dic parcial)', v2: '▲ vs Acum 2025', up1: true, up2: true },
-    acum: '$8.842,0M', acum_label: 'Acumulado desde lanzamiento',
+    acum: '$9.593,7M', acum_label: 'Acumulado desde lanzamiento',
     sc_pct: 66, sc_val: '73.603', tn_pct: 24, tn_val: '26.312', ur_pct: 10, ur_val: '11.297',
     evo: [383.31, 332.18, 409.2, 415.42, 528.2, 526.0, 626.5, 575.12, 653.77, 572.87, 737.6, 422.07],
     evoLabels: ["Enero 2026", "Febrero 2026", "Marzo 2026", "Abril 2026", "Mayo 2026", "Junio 2026", "Julio 2026", "Agosto 2026", "Septiembre 2026", "Octubre 2026", "Noviembre 2026", "Diciembre 2026"],
@@ -3162,6 +3188,7 @@ function setPeriod(p, clickedTab) {
     oct:        { label:'Sep 2026',   env:'9.949',  bul:'25.429 bultos' },
     nov:        { label:'Oct 2026',   env:'10.193', bul:'26.365 bultos' },
     dic:        { label:'Nov 2026',   env:'12.778', bul:'30.022 bultos' },
+    q4:         { label:'Q3 2026',    env:'30.137', bul:'85.344 bultos' },
     q1:         { label:'Q1 2025',    env:'24.556', bul:'44.470 bultos' },
     acumulado:  { label:'Acum 2025',  env:'38.551', bul:'84.306 bultos' },
   };
@@ -3234,6 +3261,7 @@ function setPeriod(p, clickedTab) {
     nov:       { ventas:'$30,6M',     total:'$30,6M',    totalTag:'Nov 2026 — Cierre',                  ing:'$3.150.600',                                   ingTag:'45 guías',                                seller:'PROFEGA',         sellerVal:'$15,9M'  },
     dic:       { ventas:'$9,5M',     total:'$9,5M',    totalTag:'Dic 2026 — parcial al 16 Dic',          ing:'$1.175.192',                                   ingTag:'16 guías',                                seller:'MUNDO OBRA',      sellerVal:'$2,3M'  },
     sep:       { ventas:'$36,2M',   total:'$36,2M',   totalTag:'Sep 2026 — S5',                     ing:'$3.699.333',                           ingTag:'45 guías',                                seller:'Coop. Profega',   sellerVal:'$25,1M'  },
+    q4:        { ventas:'$68,0M',  total:'$68,0M',  totalTag:'Q4 2026 — Oct + Nov + Dic*',       ing:'$6.374.172',  ingTag:'Oct+Nov+Dic* · 100 guías', seller:'PROFEGA', sellerVal:'$29,4M' },
     q3:        { ventas:'$129,7M',  total:'$129,7M',  totalTag:'Q3 2026 — Jul + Ago + Sep',       ing:'$7.321.291',                            ingTag:'Jul+Ago+Sep',                             seller:'Coop. Profega', sellerVal:'$79,9M' },
     q2:        { ventas:'$105,3M',  total:'$105,3M',  totalTag:'Abr + May + Jun 2026',   ing:'$1.967.393',  ingTag:'35 transacciones Q2', seller:'Coop. Profega', sellerVal:'$93,0M' },
     q1:        { ventas:'$125,5M',  total:'$125,5M',  totalTag:'Ene + Feb + Mar',     ing:'$3.184.589',  ingTag:'70 transacciones', seller:'Coop. Profega', sellerVal:'$89,2M' },
@@ -3241,7 +3269,7 @@ function setPeriod(p, clickedTab) {
     acumulado: { ventas:'$490,8M',  total:'$490,8M',  totalTag:'Ene → Dic 2026 (parcial 16 Dic)',  ing: PERIODOS.acumulado?.ing?.val||'$16.965.374', ingTag: PERIODOS.acumulado?.ing?.v2||'acumulado 2026', seller:'Coop. Profega', sellerVal:'$286,2M' },
   };
   const mk = mpKpiData[p] || mpKpiData.may;
-  const labelMap = { ene:'Enero 2026', feb:'Febrero 2026', mar:'Marzo 2026', abr:'Abril 2026', may:'Mayo 2026', jun:'Junio 2026', jul:'Julio 2026', ago:'Agosto 2026', sep:'Septiembre 2026', oct:'Octubre 2026', nov:'Noviembre 2026', dic:'Diciembre 2026', q1:'Q1 2026', q2:'Q2 2026', q3:'Q3 2026', anual:'Acumulado 2026', acumulado:'Acumulado 2026' };
+  const labelMap = { ene:'Enero 2026', feb:'Febrero 2026', mar:'Marzo 2026', abr:'Abril 2026', may:'Mayo 2026', jun:'Junio 2026', jul:'Julio 2026', ago:'Agosto 2026', sep:'Septiembre 2026', oct:'Octubre 2026', nov:'Noviembre 2026', dic:'Diciembre 2026', q1:'Q1 2026', q2:'Q2 2026', q3:'Q3 2026', q4:'Q4 2026', anual:'Acumulado 2026', acumulado:'Acumulado 2026' };
 
   const el = id => document.getElementById(id);
   if (el('mpKpiLabel1')) el('mpKpiLabel1').textContent = 'Ventas — ' + (labelMap[p]||p);
@@ -3746,6 +3774,7 @@ const altasData = {
   dic:       { mivia: 14, vc: 2 },
   q2:        { mivia: 107, vc: 20 },
   q3:        { mivia: 78, vc: 4 },
+  q4:        { mivia: 52, vc: 4 },
   q1:        { mivia: 155, vc: 55 },
   acumulado: { mivia: 377, vc: 80 },
 };
@@ -4127,6 +4156,12 @@ const clarityData = {
     conversion: 1.72, sessions: 40734,
     dispositivo: { Mobile: 75.8, Desktop: 23.9, Tablet: 0.3 }
   },
+  q4: {
+    nuevos: 90.4, recurrentes: 9.6,
+    origen: { Otros: 16.44, Referral: 36.03, Directo: 18.51, Pauta: 3.64, 'Búsqueda orgánica': 19.44, Email: 0.23, Social: 5.49, Display: 0.01 },
+    conversion: '—', sessions: 49367,
+    dispositivo: { Mobile: 85.03, Desktop: 14.63, Tablet: 0.33, Other: 0.0 }
+  },
   dic: {
     nuevos: 91.64, recurrentes: 8.36,
     origen: { Otros: 57.29, Referral: 23.84, Directo: 6.41, Pauta: 5.74, 'Búsqueda orgánica': 5.65, Email: 0.8, Social: 0.26, Display: 0.02 },
@@ -4157,7 +4192,7 @@ let chartUsuariosInst=null, chartOrigenInst=null, chartSellersInst=null;
 
 function buildClaritySection(period) {
   const d = clarityData[period] || clarityData[Object.keys(clarityData).pop()];
-  const labelMap = { ene:'Enero 2026', feb:'Febrero 2026', mar:'Marzo 2026', abr:'Abril 2026', may:'Mayo 2026', jun:'Junio 2026', jul:'Julio 2026', ago:'Agosto 2026', sep:'Septiembre 2026', oct:'Octubre 2026', nov:'Noviembre 2026', dic:'Diciembre 2026', q1:'Q1 2026', q2:'Q2 2026', q3:'Q3 2026', acumulado:'Acumulado 2026' };
+  const labelMap = { ene:'Enero 2026', feb:'Febrero 2026', mar:'Marzo 2026', abr:'Abril 2026', may:'Mayo 2026', jun:'Junio 2026', jul:'Julio 2026', ago:'Agosto 2026', sep:'Septiembre 2026', oct:'Octubre 2026', nov:'Noviembre 2026', dic:'Diciembre 2026', q1:'Q1 2026', q2:'Q2 2026', q3:'Q3 2026', q4:'Q4 2026', acumulado:'Acumulado 2026' };
   const badge = document.getElementById('clarity-badge');
   if (badge) badge.textContent = labelMap[period] || 'Mayo 2026';
   const sellBadge = document.getElementById('sellers-badge');
@@ -5201,7 +5236,7 @@ function updateSvcPart() {
   const bsc = document.getElementById('svcBarSc'); if (bsc) bsc.style.width = p.sc + '%';
   const btn = document.getElementById('svcBarTn'); if (btn) btn.style.width = p.tn + '%';
   const bur = document.getElementById('svcBarUr'); if (bur) bur.style.width = p.ur + '%';
-  set('svcPartNote', 'Participación canal para ' + SVC_SERV_LABELS[svcActivSvc] + ' · Ene–Oct 2026 · Total: ' + fmt(p.total) + ' envíos');
+  set('svcPartNote', 'Participación canal para ' + SVC_SERV_LABELS[svcActivSvc] + ' · Ene–Dic 2026 · Total: ' + fmt(p.total) + ' envíos');
   const section = document.getElementById('svcPartSection');
   if (section) section.style.display = svcActivCanal !== 'all' ? 'none' : '';
 }
