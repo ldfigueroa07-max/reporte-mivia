@@ -1494,6 +1494,18 @@ body { font-size: 15px; line-height: 1.5; background:#F5F5F7; color:#0F172A; }
 @media (max-width:1100px){ .hero-grid{grid-template-columns:1fr;} .hero-grid .kpi-grid{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:1100px){ .hero-grid .kpi-grid .kpi:first-child{grid-row:auto;} }
 @media (max-width:600px){ .hero-grid .kpi-grid{grid-template-columns:1fr;} .ah-val{font-size:42px;} }
+
+.rec-chips { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:2px 0 4px; }
+.rec-chip { display:flex; flex-direction:column; gap:1px; background:#F3F6F4; border-radius:8px; padding:5px 8px; font-size:12px; font-weight:600; color:#0F172A; line-height:1.2; white-space:nowrap; }
+.rec-chip b { font-size:10px; font-weight:600; letter-spacing:.4px; text-transform:uppercase; color:#6B7280; }
+.hero-grid .kpi { padding:18px 18px 16px; }
+.hero-grid .kpi .kpi-icon { width:32px; height:32px; margin-bottom:10px; font-size:16px; }
+.hero-grid .kpi .kpi-value { font-size:26px; margin-bottom:8px; }
+.hero-grid .kpi .kpi-label { margin-bottom:4px; }
+.acum-hero { padding:20px 24px; }
+.ah-val { font-size:46px; letter-spacing:-1.5px; }
+.ah-sep { margin:14px 0 12px; }
+.ah-months span { font-size:24px; }
 </style>
 </head>
 <body>
@@ -3210,7 +3222,17 @@ function setPeriod(p, clickedTab) {
     kpis[0].querySelector('.kpi-value').textContent = d.rec.val;
     const recTags = kpis[0].querySelectorAll('.kpi-tag');
     recTags[0].className = 'kpi-tag ' + (d.rec.up1 ? 'up' : 'down');
-    recTags[0].textContent = d.rec.v1;
+    (function(){
+      const parts = String(d.rec.v1||'').split(' · ');
+      if (parts.length >= 3) {
+        recTags[0].innerHTML = '<span class="rec-chips">' + parts.map(function(p){
+          const m = p.match(/^(\S+)\s+(.*)$/);
+          return m ? '<span class="rec-chip"><b>'+m[1]+'</b>'+m[2]+'</span>' : '<span class="rec-chip">'+p+'</span>';
+        }).join('') + '</span>';
+      } else {
+        recTags[0].textContent = d.rec.v1;
+      }
+    })();
     recTags[1].className = 'kpi-tag ' + (d.rec.up2 ? 'up' : 'down');
     recTags[1].textContent = d.rec.v2;
 
